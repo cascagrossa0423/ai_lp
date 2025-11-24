@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AIプログラミング学習コミュニティ</title>
+    <title>創理 | AIプログラミング学習コミュニティ</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
@@ -14,7 +14,7 @@
             --light-bg: #1e1e1e;
             --text-color: #ffffff;
             --text-secondary-color: #b3b3b3;
-            --card-bg: #282828;
+            --card-bg: #1a1a1a;
         }
 
         * {
@@ -23,11 +23,16 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Poppins', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
             background-color: var(--dark-bg);
             color: var(--text-color);
-            line-height: 1.6;
+            line-height: 1.7;
+            overflow-x: hidden;
         }
 
         .container {
@@ -37,14 +42,15 @@
         }
 
         header {
-            background: rgba(18, 18, 18, 0.8);
-            backdrop-filter: blur(10px);
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             padding: 1rem 0;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid #333;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         header .container {
@@ -54,89 +60,116 @@
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.7rem;
             font-weight: 700;
             color: var(--text-color);
             text-decoration: none;
         }
-
+        
         .btn {
             display: inline-block;
             padding: 0.8rem 1.8rem;
             background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            background-size: 200% auto;
             color: var(--text-color);
             border-radius: 50px;
+            border: none;
             text-decoration: none;
             font-weight: 600;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: background-position 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
         .btn:hover {
+            background-position: right center;
             transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(22, 163, 74, 0.4);
+            box-shadow: 0 8px 25px rgba(22, 163, 74, 0.5);
         }
         
         #hero {
-            padding-top: 140px;
-            padding-bottom: 80px;
+            padding-top: 160px;
+            padding-bottom: 100px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('free.jpeg') no-repeat center center;
             background-size: cover;
+            z-index: -1;
+            transform: scale(1.1);
         }
 
         #hero h1 {
-            font-size: 3.2rem;
+            font-size: 3.8rem;
             margin-bottom: 1rem;
             line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
         }
 
         #hero p {
             font-size: 1.2rem;
             color: var(--text-secondary-color);
             max-width: 600px;
-            margin: 0 auto 2rem;
+            margin: 0 auto 2.5rem;
         }
         
         .section {
-            padding: 60px 0;
+            padding: 80px 0;
         }
         
         .section-title {
             text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
+            font-size: 2.8rem;
+            margin-bottom: 4rem;
         }
 
         #features .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 2.5rem;
         }
 
         .feature-card {
             background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 10px;
+            padding: 2.5rem;
+            border-radius: 15px;
             text-align: center;
-            border: 1px solid #333;
-            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         
         .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
         }
 
         .feature-card .icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             color: var(--primary-color);
+            height: 64px;
+            width: 64px;
+            display: inline-block;
         }
 
         .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
         }
         
         .feature-card p {
@@ -149,28 +182,36 @@
         }
         
         #cta p {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             color: var(--text-secondary-color);
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
         }
 
         footer {
             text-align: center;
-            padding: 2rem 0;
-            border-top: 1px solid #333;
+            padding: 3rem 0;
+            background-color: #0c0c0c;
             color: var(--text-secondary-color);
         }
 
+        /* Animation */
+        .animated {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animated.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .animated-delay-1 { transition-delay: 0.1s; }
+        .animated-delay-2 { transition-delay: 0.2s; }
+        .animated-delay-3 { transition-delay: 0.3s; }
+
         @media (max-width: 768px) {
-            #hero h1 {
-                font-size: 2.5rem;
-            }
-            .logo {
-                font-size: 1.3rem;
-            }
-            .btn {
-                padding: 0.7rem 1.5rem;
-            }
+            #hero h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2.2rem; }
+            .logo { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -186,28 +227,43 @@
     <main>
         <section id="hero">
             <div class="container">
-                <h1>AIと共に、未来のコードを創造しよう</h1>
-                <p>創理は、AIとプログラミングを学ぶための実践的なコミュニティです。初心者から専門家まで、誰もが共に成長できる場所がここにあります。</p>
-                <a href="https://discord.gg/CCuV6RNFPe" class="btn btn-large">今すぐDiscordに参加する</a>
+                <h1 class="gradient-text animated">AIと共に、未来のコードを創造しよう</h1>
+                <p class="animated animated-delay-1">創理は、AIとプログラミングを学ぶための実践的なコミュニティです。初心者から専門家まで、誰もが共に成長できる場所がここにあります。</p>
+                <a href="https://discord.gg/CCuV6RNFPe" class="btn btn-large animated animated-delay-2">今すぐDiscordに参加する</a>
             </div>
         </section>
 
         <section id="features" class="section">
             <div class="container">
-                <h2 class="section-title">コミュニティの特長</h2>
+                <h2 class="section-title animated">コミュニティの特長</h2>
                 <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="icon">🚀</div>
+                    <div class="feature-card animated" data-delay="0">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.82m5.84-2.56a6 6 0 01-5.84 7.38v-4.82m5.84-2.56a6 6 0 01-5.84 7.38v-4.82m0 0V7.5a6 6 0 015.84-7.38M15.59 14.37a6 6 0 01-5.84 7.38m0-7.38a6 6 0 01-5.84-7.38m5.84 7.38v4.82m0-12.2a6 6 0 015.84-7.38m0 7.38a6 6 0 01-5.84 7.38M9.75 8.25a6 6 0 015.84-7.38m-5.84 7.38a6 6 0 01-5.84-7.38m5.84 7.38L3.91 4.5" />
+                            </svg>                          
+                        </div>
                         <h3>最先端の技術</h3>
                         <p>大規模言語モデル(LLM)や生成AIなど、常に最新の技術トピックを追いかけ、実践的なスキルを身につけます。</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="icon">🤝</div>
+                    <div class="feature-card animated" data-delay="1">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-7.5-2.962a3.75 3.75 0 015.893 0zM12 12.75h.008v.008H12v-.008zM12 15a.75.75 0 01.75.75v3.182A15.048 15.048 0 0112 21c-2.298 0-4.47-1.02-5.94-2.672A15.055 15.055 0 0112 15z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12.75a2.25 2.25 0 012.25 2.25A2.25 2.25 0 0112 17.25v-4.5zM12 12.75A2.25 2.25 0 009.75 15A2.25 2.25 0 0012 17.25v-4.5z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A9.094 9.094 0 0112 3c-2.298 0-4.47.92-5.94 2.562m11.88 0a3 3 0 01-4.682 2.72m7.5 2.962a3.75 3.75 0 00-5.893 0M12 12.75h.008v.008H12v-.008z" />
+                            </svg>
+                        </div>
                         <h3>仲間との協業</h3>
                         <p>同じ目標を持つ仲間とチームを組み、プロジェクトを開発します。一人では難しい挑戦も、チームなら乗り越えられます。</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="icon">🎓</div>
+                    <div class="feature-card animated" data-delay="2">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.25c4.242 0 8.224-1.684 11.23-4.421a48.629 48.629 0 01-11.23 4.421 48.627 48.627 0 01-11.23-4.421 60.438 60.438 0 00.49-6.347m-4.26 2.219a48.628 48.628 0 0011.23 4.421m-11.23-4.421a48.628 48.628 0 0111.23-4.421m0 0a48.627 48.627 0 0111.23 4.421m-11.23-4.421a60.438 60.438 0 01.49-6.347m-4.26 2.219a48.628 48.628 0 0111.23-4.421" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.375a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5z" />
+                            </svg>
+                        </div>
                         <h3>専門家からの学び</h3>
                         <p>業界の専門家によるメンタリングやコードレビューを通じて、現場で通用する本物のスキルを磨きます。</p>
                     </div>
@@ -216,7 +272,7 @@
         </section>
 
         <section id="cta" class="section">
-            <div class="container">
+            <div class="container animated">
                 <h2 class="section-title">準備はいいですか？</h2>
                 <p>あなたのAIプログラミングの旅は、ここから始まります。<br>創理で、新しい時代の開発者を目指しましょう。</p>
                 <a href="https://discord.gg/CCuV6RNFPe" class="btn btn-large">コミュニティに参加して冒険を始める</a>
@@ -229,6 +285,24 @@
             <p>&copy; 2025 創理. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.animated');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = parseInt(entry.target.dataset.delay) || 0;
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, delay * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
 
 </body>
 </html>
